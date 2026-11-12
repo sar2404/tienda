@@ -21,4 +21,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     @Query(nativeQuery = true,
             value = "SELECT * FROM producto p WHERE p.precio BETWEEN :precioInf AND :precioSup ORDER BY p.precio ASC")
     public List<Producto> consultaSQL(BigDecimal precioInf, BigDecimal precioSup);
+
+    //Consulta ampliada que recupera los productos cuya descripcion contiene un texto sin importar mayusculas y los ordena por descripcion
+    public List<Producto> findByDescripcionContainingIgnoreCaseOrderByDescripcionAsc(String texto);
 }

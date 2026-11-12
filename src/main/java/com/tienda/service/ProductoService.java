@@ -82,4 +82,9 @@ public class ProductoService {
         return productoRepository.consultaSQL(precioInf, precioSup);
     }
 
+    @Transactional(readOnly = true)
+    public List<Producto> consultaAmpliada(String texto) {
+        return productoRepository.findByDescripcionContainingIgnoreCaseOrderByDescripcionAsc(texto);
+    }
+
 }

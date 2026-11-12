@@ -58,4 +58,13 @@ public class ConsultaController {
         model.addAttribute("precioSup", precioSup);
         return "/consultas/listado";
     }
+
+    @PostMapping("/consultaAmpliada")
+    public String consultaAmpliada(@RequestParam() String texto,
+            Model model) {
+        var productos = productoService.consultaAmpliada(texto);
+        model.addAttribute("productos", productos);
+        model.addAttribute("texto", texto);
+        return "/consultas/listado";
+    }
 }
